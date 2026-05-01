@@ -1,0 +1,27 @@
+# AI Buddy — Python dependencies
+#
+# Install with:  pip install -r requirements.txt
+# For llama-cpp-python (pre-built CPU wheel, no compiler needed):
+#   see setup.bat (Windows) / setup.sh (macOS) or the README.
+
+# ── Cross-platform ────────────────────────────────────────────
+psutil>=5.9.0
+Pillow>=10.0.0
+pystray>=0.19.0
+sqlmodel>=0.0.21
+
+# ── Windows only ───────────────────────────────────────────────
+# Install manually on Windows; these packages don't exist on macOS:
+#   pip install winotify win10toast
+winotify>=1.1.0; sys_platform == "win32"
+win10toast>=0.9; sys_platform == "win32"
+
+# ── macOS only ────────────────────────────────────────────────
+# pyobjc provides AppKit + Quartz for active-window detection.
+# pync is optional — gives richer notifications via terminal-notifier.
+#   brew install terminal-notifier   (then pip install pync)
+pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"
+pyobjc-framework-Quartz>=10.0; sys_platform == "darwin"
+
+# llama-cpp-python is installed separately (see setup scripts) because it
+# needs a special --extra-index-url for pre-built CPU wheels.
